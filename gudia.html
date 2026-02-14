@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Subham ❤️ Titilshya</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background: linear-gradient(145deg,#ff6a88,#ff99ac);
+  color:#fff;
+}
+
+.section{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:0.8s ease;
+}
+
+.hidden{
+  opacity:0;
+  transform:translateY(40px);
+  pointer-events:none;
+}
+
+.card{
+  width:90%;
+  max-width:460px;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(12px);
+  border-radius:22px;
+  padding:30px 25px;
+  text-align:center;
+  box-shadow:0 20px 45px rgba(0,0,0,0.25);
+}
+
+h1{
+  font-size:2rem;
+  margin-bottom:15px;
+}
+
+p{
+  font-size:1.05rem;
+  line-height:1.6;
+  margin-bottom:25px;
+}
+
+button{
+  padding:12px 26px;
+  border:none;
+  border-radius:25px;
+  font-size:1rem;
+  cursor:pointer;
+  background:#fff;
+  color:#ff5f7e;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+}
+
+#no{
+  background:rgba(255,255,255,0.3);
+  color:#fff;
+  position:relative;
+}
+
+.final{
+  animation:fadeIn 1.5s ease forwards;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:scale(0.9);}
+  to{opacity:1;transform:scale(1);}
+}
+
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:22px;
+  animation:floatUp 6s linear forwards;
+}
+
+@keyframes floatUp{
+  to{transform:translateY(-110vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Section 1 -->
+<div class="section" id="s1">
+  <div class="card">
+    <h1>Hey Titikshya ❤️</h1>
+    <p>
+      This is something small,  
+      but it comes from a real place in my heart.
+    </p>
+    <button onclick="next(1)">Continue →</button>
+  </div>
+</div>
+
+<!-- Section 2 -->
+<div class="section hidden" id="s2">
+  <div class="card">
+    <h1>You Mean More Than You Know ✨</h1>
+    <p>
+      Somewhere between simple conversations,  
+      shared laughter, and quiet moments,  
+      you became someone very special to me.
+    </p>
+    <button onclick="next(2)">Next →</button>
+  </div>
+</div>
+
+<!-- Section 3 -->
+<div class="section hidden" id="s3">
+  <div class="card">
+    <h1>What I Feel 💭</h1>
+    <p>
+      I feel calm when I talk to you.  
+      I smile without even realizing.  
+      I think about future days… with you in them.
+    </p>
+    <button onclick="next(3)">One last thing →</button>
+  </div>
+</div>
+
+<!-- Section 4 -->
+<div class="section hidden" id="s4">
+  <div class="card final">
+    <h1>Titikshya 💖</h1>
+    <p>
+      Will you be my Valentine?
+      <br><br>
+      Not just for a day,  
+      but for all the simple moments ahead.
+      <br><br>
+      — Subham ❤️
+    </p>
+
+    <div class="buttons">
+      <button onclick="celebrate()">Yes 💕</button>
+      <button id="no">No 🙈</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function next(n){
+  document.getElementById("s"+n).classList.add("hidden");
+  document.getElementById("s"+(n+1)).classList.remove("hidden");
+}
+
+const noBtn = document.getElementById("no");
+
+noBtn.addEventListener("mouseover",()=>{
+  const x = Math.random()*160 - 80;
+  const y = Math.random()*120 - 60;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+function celebrate(){
+  for(let i=0;i<40;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(Math.random()*20+14)+"px";
+    h.style.animationDuration=(Math.random()*2+4)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),7000);
+  }
+}
+</script>
+
+</body>
+</html>
